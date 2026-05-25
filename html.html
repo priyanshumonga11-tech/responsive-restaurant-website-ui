@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css.css">
+    <title>Document</title>
+</head>
+<body>
+
+<div class="auth-gate" id="authGate">
+    <div class="auth-gate-bg">
+        <div class="gate-blob gate-blob-1"></div>
+        <div class="gate-blob gate-blob-2"></div>
+        <div class="gate-blob gate-blob-3"></div>
+    </div>
+    <div class="auth-gate-inner">
+       
+        <div class="gate-left">
+            <div class="gate-brand">
+                <div class="gate-logo-circle">🍽️</div>
+                <div>
+                    <div class="gate-brand-name">ZEST<span>ORA</span></div>
+                    <div class="gate-brand-tagline">Fresh • Fast • Vegetarian</div>
+                </div>
+            </div>
+            <h1 class="gate-headline">Order your<br><em>favourite food</em><br>right now.</h1>
+            <p class="gate-desc">Join 10,000+ happy customers enjoying fresh vegetarian meals delivered hot to their door in just 30 minutes.</p>
+            <div class="gate-perks">
+                <div class="gate-perk"><span class="gate-perk-icon">🚀</span><span>30-min delivery, guaranteed</span></div>
+                <div class="gate-perk"><span class="gate-perk-icon">🥗</span><span>100% vegetarian & fresh</span></div>
+                <div class="gate-perk"><span class="gate-perk-icon">💳</span><span>UPI, card & cash accepted</span></div>
+                <div class="gate-perk"><span class="gate-perk-icon">⭐</span><span>Rated 4.9 by 10K+ customers</span></div>
+            </div>
+            <div class="gate-food-preview">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Food" class="gate-food-img">
+                <div class="gate-food-float f1">🔥 Free Delivery</div>
+                <div class="gate-food-float f2">⭐ 4.9 Rating</div>
+                <div class="gate-food-float f3">🕐 30 mins</div>
+            </div>
+        </div>
+
+       
+        <div class="gate-right">
+            <div class="gate-form-box">
+                <div class="gate-mobile-logo">🍽️ ZEST<span>ORA</span></div>
+                <div class="gate-tabs">
+                    <button class="gate-tab active" id="gateTabLogin" onclick="gateSwitchTab('login')">Login</button>
+                    <button class="gate-tab" id="gateTabSignup" onclick="gateSwitchTab('signup')">Sign Up</button>
+                </div>
+
+                
+                <div class="gate-form active" id="gateLoginForm">
+                    <p class="gate-form-title">Welcome back! 👋</p>
+                    <div class="gate-field">
+                        <label>Email Address</label>
+                        <input type="email" id="gateLoginEmail" placeholder="you@example.com">
+                        <span class="gate-error" id="gErrLoginEmail">Enter a valid email.</span>
+                    </div>
+                    <div class="gate-field">
+                        <label>Password</label>
+                        <div class="gate-pass-wrap">
+                            <input type="password" id="gateLoginPassword" placeholder="Your password">
+                            <button class="gate-eye" onclick="toggleGatePass('gateLoginPassword', this)">👁</button>
+                        </div>
+                        <span class="gate-error" id="gErrLoginPass">Password must be at least 6 characters.</span>
+                    </div>
+                    <button class="gate-submit-btn" onclick="gateHandleLogin()">Login to ZESTORA 🚀</button>
+                    <div class="gate-divider">or continue as</div>
+                    <button class="gate-submit-btn gate-admin-btn" onclick="gateLoginAsAdmin()">⚙️ Admin Login</button>
+                    <p class="gate-switch-note">New here? <a onclick="gateSwitchTab('signup')">Create an account</a></p>
+                </div>
+
+                
+                <div class="gate-form" id="gateSignupForm">
+                    <p class="gate-form-title">Create your account 🎉</p>
+                    <div class="gate-field">
+                        <label>Full Name</label>
+                        <input type="text" id="gateSignupName" placeholder="Your full name">
+                        <span class="gate-error" id="gErrSignupName">Name is required.</span>
+                    </div>
+                    <div class="gate-field">
+                        <label>Email Address</label>
+                        <input type="email" id="gateSignupEmail" placeholder="you@example.com">
+                        <span class="gate-error" id="gErrSignupEmail">Enter a valid email.</span>
+                    </div>
+                    <div class="gate-field">
+                        <label>Phone Number</label>
+                        <input type="tel" id="gateSignupPhone" placeholder="10-digit mobile number">
+                        <span class="gate-error" id="gErrSignupPhone">Enter a valid 10-digit number.</span>
+                    </div>
+                    <div class="gate-field">
+                        <label>Password</label>
+                        <div class="gate-pass-wrap">
+                            <input type="password" id="gateSignupPassword" placeholder="Min 6 characters">
+                            <button class="gate-eye" onclick="toggleGatePass('gateSignupPassword', this)">👁</button>
+                        </div>
+                        <span class="gate-error" id="gErrSignupPass">Password must be at least 6 characters.</span>
+                    </div>
+                    <button class="gate-submit-btn" onclick="gateHandleSignup()">Create Account & Explore 🍴</button>
+                    <p class="gate-switch-note">Already have an account? <a onclick="gateSwitchTab('login')">Login</a></p>
+                </div>
+
+            
+                <div class="gate-guest-row">
+                    <button class="gate-guest-btn" onclick="enterAsGuest()">Browse as Guest →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="order-confirm-overlay" id="orderConfirmPage">
+    <div class="confirm-content">
+        <div class="confirm-animation">
+            <div class="confirm-check-ring"></div>
+            <div class="confirm-check">✓</div>
+        </div>
+        <h1 class="confirm-title">Order Confirmed! 🎉</h1>
+        <p class="confirm-subtitle">Your delicious food is being prepared right now</p>
+        <div class="confirm-card">
+            <div class="confirm-order-id">Order ID: <strong id="confirmOrderId">#000000</strong></div>
+            <div class="confirm-eta">
+                <div class="confirm-eta-icon">🕐</div>
+                <div>
+                    <div class="confirm-eta-label">Estimated Delivery</div>
+                    <div class="confirm-eta-time">25 – 30 minutes</div>
+                </div>
+            </div>
+            <div class="confirm-divider"></div>
+            <div class="confirm-items-title">Your Order</div>
+            <div id="confirmItemsList" class="confirm-items-list"></div>
+            <div class="confirm-divider"></div>
+            <div class="confirm-row">
+                <span>Customer</span>
+                <span id="confirmCustomerName">—</span>
+            </div>
+            <div class="confirm-row">
+                <span>Phone</span>
+                <span id="confirmPhone">—</span>
+            </div>
+            <div class="confirm-row">
+                <span>Payment</span>
+                <span id="confirmPayment">—</span>
+            </div>
+            <div class="confirm-row">
+                <span>Address</span>
+                <span id="confirmAddress">—</span>
+            </div>
+            <div class="confirm-divider"></div>
+            <div class="confirm-total-row">
+                <span>Total Amount</span>
+                <strong id="confirmTotal">₹0</strong>
+            </div>
+        </div>
+        <div class="confirm-track">
+            <div class="track-step done"><div class="track-dot"></div><span>Order Placed</span></div>
+            <div class="track-line"></div>
+            <div class="track-step active"><div class="track-dot"></div><span>Preparing</span></div>
+            <div class="track-line"></div>
+            <div class="track-step"><div class="track-dot"></div><span>On the Way</span></div>
+            <div class="track-line"></div>
+            <div class="track-step"><div class="track-dot"></div><span>Delivered</span></div>
+        </div>
+        <button class="confirm-back-btn" onclick="closeConfirmPage()">← Back to Menu</button>
+    </div>
+</div>
+
+
+<div class="user-info-bar" id="userInfoBar">
+    <span id="userInfoText">👋 Welcome back!</span>
+    <div style="display:flex;gap:8px;">
+        <button id="adminPanelBtn" style="display:none;" onclick="openAdmin()">⚙️ Admin Panel</button>
+        <button onclick="openProfile()">👤 My Profile</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<header class="mobile-header">
+    <div class="mobile-logo">🍽️ ZESTORA</div>
+    <ul class="mobile-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#drinks">Drinks</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#order">Order</a></li>
+    </ul>
+</header>
+
+<div class="site-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-logo">🍽️</div>
+        <span class="sidebar-brand">Zestora</span>
+        <ul class="sidebar-nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#drinks">Drinks</a></li>
+            <li><a href="#why">About</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#order">Order Now</a></li>
+        </ul>
+        <button class="sidebar-auth-btn" id="sidebarLoginBtn" onclick="openAuth('login')">🔐 Login / Signup</button>
+        <button class="cart-icon-label" id="cartToggleBtn">🛒 View Cart <span class="cart-badge" id="cartCount" style="display:none;">0</span></button>
+        <div class="sidebar-bottom">
+            <div class="dot"></div>
+            <div class="dot off"></div>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <section class="hero" id="home">
+            <div class="hero-left">
+                <span class="hero-tag">Food Delivery</span>
+                <h1>We deliver <em>taste</em><br>straight to<br>your door.</h1>
+                <p>We are <strong>ZESTORA</strong> — your city's favourite vegetarian food delivery. Explore our <a href="#menu">popular dishes</a> or <a href="#order">place an order</a> right away.</p>
+                <p>Want to <a href="#why">know more about us</a>? We'd love to tell you.</p>
+                <div class="hero-cta">
+                    <a href="#menu" class="btn-primary">Explore Menu</a>
+                    <a href="#order" class="btn-ghost">Order Now</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-circle"></div>
+                <div class="hero-ring"></div>
+                <div class="float-tag tag-1">🔥 Free Delivery This Week</div>
+                <div class="float-tag tag-2"><span class="dot-red"></span> 10K+ Happy Customers</div>
+                <div class="float-tag tag-3">⭐ 4.9 Rating</div>
+                <div class="food-visual">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80" alt="Fresh Veg Food">
+                </div>
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item"><strong id="statCustomers">10K+</strong><span>Happy Customers</span></div>
+            <div class="stat-item"><strong>4.9 ★</strong><span>Average Rating</span></div>
+            <div class="stat-item"><strong>30 min</strong><span>Delivery Time</span></div>
+        </div>
+
+        <section class="popular" id="menu">
+            <div class="section-label">Our Menu</div>
+            <h2 class="section-title">Popular Dishes 🍴</h2>
+            <p class="section-sub">Hover a dish to see ingredients • Click + Add to add to cart</p>
+            <div class="search-bar-wrap">
+                <input type="text" id="menuSearch" placeholder="Search dishes...">
+                <button onclick="filterMenu()">Search</button>
+            </div>
+            <div class="card-grid" id="menuGrid"></div>
+        </section>
+
+        <section class="drinks" id="drinks">
+            <div class="section-label">Beverages</div>
+            <h2 class="section-title">Drinks & Sips ☕🥤</h2>
+            <p class="section-sub">Hover to see what's inside • Click + Add to add to cart</p>
+            <div class="search-bar-wrap">
+                <input type="text" id="drinkSearch" placeholder="Search drinks...">
+                <button onclick="filterDrinks()">Search</button>
+            </div>
+            <div class="card-grid" id="drinksGrid"></div>
+        </section>
+
+        <section class="why" id="why">
+            <div class="section-label">Why Us</div>
+            <h2 class="section-title">Why Choose ZESTORA?</h2>
+            <p class="section-sub">We're not just food — we're an experience</p>
+            <div class="features">
+                <div class="feature"><span class="feature-icon">🚀</span><h3>Fast Delivery</h3><p>Get your food within 30 minutes, guaranteed or your next order is free.</p></div>
+                <div class="feature"><span class="feature-icon">🥗</span><h3>Fresh Ingredients</h3><p>We source only the highest quality, farm-fresh ingredients every single day.</p></div>
+                <div class="feature"><span class="feature-icon">⭐</span><h3>Best Quality</h3><p>Rated 4.9 by more than 10,000 happy customers across the city.</p></div>
+                <div class="feature"><span class="feature-icon">💳</span><h3>Easy Payment</h3><p>Pay via UPI, card, or cash on delivery — whatever works for you.</p></div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="section-label">Reviews</div>
+            <h2 class="section-title">What Our Customers Say 💬</h2>
+            <p class="section-sub">Real reviews from real food lovers</p>
+            <div class="reviews" id="reviewsGrid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The pizza was absolutely amazing! Delivered hot and fresh in just 25 minutes. Will order again!"</p>
+                    <div class="reviewer"><div class="reviewer-dot">🧑</div><strong>Arjun S., Delhi</strong></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Best food delivery service I've used. The North Indian meal felt just like home cooking!"</p>
+                    <div class="reviewer"><div class="reviewer-dot">👩</div><strong>Priya M., Mumbai</strong></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Great quality food and super easy ordering. The bubble tea is a must-try!"</p>
+                    <div class="reviewer"><div class="reviewer-dot">🧔</div><strong>Rohit K., Bangalore</strong></div>
+                </div>
+            </div>
+
+
+            <div class="review-form-wrap" id="reviewFormWrap">
+                <div class="review-form-box">
+                    <h3>✍️ Write a Review</h3>
+                    <p class="review-form-note" id="reviewLoginNote" style="display:none;">
+                        Please <a onclick="openAuth('login')" style="color:var(--red);cursor:pointer;font-weight:600;">login</a> to post a review.
+                    </p>
+                    <div id="reviewFormFields">
+                        <div class="star-picker">
+                            <span>Your Rating:</span>
+                            <div class="stars-input" id="starPicker">
+                                <span class="star-opt" data-val="1">★</span>
+                                <span class="star-opt" data-val="2">★</span>
+                                <span class="star-opt" data-val="3">★</span>
+                                <span class="star-opt" data-val="4">★</span>
+                                <span class="star-opt" data-val="5">★</span>
+                            </div>
+                        </div>
+                        <textarea id="reviewText" placeholder="Share your experience with ZESTORA..."></textarea>
+                        <span class="form-error" id="errReview" style="display:none;color:var(--red);font-size:12px;">Please write something and select a rating.</span>
+                        <button class="submit-btn" style="margin-top:12px;" onclick="submitReview()">Post Review</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-section" id="order">
+            <div class="order-left">
+                <h2>Place Your<br><em>Order</em><br>Right Now.</h2>
+                <p>Fill in your details and we'll have fresh, hot food delivered straight to your doorstep.</p>
+                <ul class="order-perks">
+                    <li><div class="perk-dot"></div> Delivery in 30 minutes</li>
+                    <li><div class="perk-dot"></div> Cash, UPI, or card accepted</li>
+                    <li><div class="perk-dot"></div> Free delivery this week</li>
+                    <li><div class="perk-dot"></div> 100% fresh, quality guaranteed</li>
+                </ul>
+            </div>
+            <div class="order-form">
+                <div class="order-summary-box" id="orderSummaryBox">
+                    <h4>🛒 Cart Summary</h4>
+                    <p id="orderSummaryEmpty" style="color:var(--muted);font-size:13px;">No items in cart yet. Add from menu above.</p>
+                    <div id="orderSummaryItems"></div>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="orderName" placeholder="Enter your full name">
+                    <span class="form-error" id="errName">Please enter your name.</span>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="orderPhone" placeholder="Enter 10-digit mobile number">
+                    <span class="form-error" id="errPhone">Please enter a valid 10-digit number.</span>
+                </div>
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea id="orderAddress" placeholder="Enter your complete address"></textarea>
+                    <span class="form-error" id="errAddress">Please enter your address.</span>
+                </div>
+                <div class="form-group">
+                    <label>Locality / Area</label>
+                    <input type="text" id="orderLocality" placeholder="Enter your locality">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="orderPayment">
+                        <option value="">Choose Payment Method</option>
+                        <option>Cash on Delivery</option>
+                        <option>UPI</option>
+                        <option>Credit/Debit Card</option>
+                    </select>
+                    <span class="form-error" id="errPayment">Please choose a payment method.</span>
+                </div>
+                <button class="submit-btn" id="confirmOrderBtn">🛒 Confirm Order</button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-col"><h4>🍽️ ZESTORA</h4><p>Fresh, hot, and delicious vegetarian food delivered to your doorstep every day.</p></div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#drinks">Drinks</a></li>
+                        <li><a href="#why">About</a></li>
+                        <li><a href="#order">Order Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p>📞 +91 98765 43210</p>
+                    <p>📧 hello@zestora.in</p>
+                    <p>📍 123 Food Street, Punjab</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 ZESTORA | Designed by Team ZESTORA | All Rights Reserved</p></div>
+        </footer>
+    </div>
+
+
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty">
+                <span>🛒</span>Your cart is empty.<br>Add some items!
+            </div>
+            <div id="cartItemsList"></div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="cart-order-btn" id="cartOrderBtn" onclick="document.getElementById('cartPanel').classList.remove('open'); document.getElementById('order').scrollIntoView({behavior:'smooth'});">🛒 Proceed to Order</button>
+        </div>
+    </div>
+</div>
+
+<a href="#home" class="scroll-top">↑</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeAuth()">✕</button>
+        <div class="modal-logo">🍽️ ZEST<span>ORA</span></div>
+        <p class="modal-subtitle">Your favourite vegetarian food delivery</p>
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+            <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <div class="auth-form active" id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com">
+                <span class="form-error" id="errLoginEmail">Enter a valid email.</span>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Your password">
+                <span class="form-error" id="errLoginPass">Password must be at least 6 characters.</span>
+            </div>
+            <button class="auth-submit" onclick="handleLogin()">Login to ZESTORA</button>
+            <p class="auth-note">Don't have an account? <a onclick="switchTab('signup')">Sign up free</a></p>
+            <div class="auth-divider">or login as</div>
+            <button class="auth-submit" style="background:var(--dark);" onclick="loginAsAdmin()">⚙️ Admin Login</button>
+        </div>
+
+
+        <div class="auth-form" id="signupForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" placeholder="Your full name">
+                <span class="form-error" id="errSignupName">Name is required.</span>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com">
+                <span class="form-error" id="errSignupEmail">Enter a valid email.</span>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="signupPhone" placeholder="10-digit mobile number">
+                <span class="form-error" id="errSignupPhone">Enter a valid 10-digit number.</span>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Min 6 characters">
+                <span class="form-error" id="errSignupPass">Password must be at least 6 characters.</span>
+            </div>
+            <button class="auth-submit" onclick="handleSignup()">Create Account</button>
+            <p class="auth-note">Already have an account? <a onclick="switchTab('login')">Login</a></p>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-overlay" id="profileModal">
+    <div class="profile-modal-box">
+        <button class="modal-close" onclick="closeProfile()" style="color:rgba(255,255,255,0.5);">✕</button>
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">👤</div>
+            <div class="profile-header-name" id="profileName">—</div>
+            <div class="profile-header-email" id="profileEmail">—</div>
+            <span class="profile-header-role" id="profileRole">user</span>
+        </div>
+        <div class="profile-body">
+            <div class="profile-section-title">Account Info</div>
+            <div class="profile-info-row">
+                <span class="profile-info-icon">📛</span>
+                <span class="profile-info-label">Name</span>
+                <span id="profileInfoName">—</span>
+            </div>
+            <div class="profile-info-row">
+                <span class="profile-info-icon">📧</span>
+                <span class="profile-info-label">Email</span>
+                <span id="profileInfoEmail">—</span>
+            </div>
+            <div class="profile-info-row">
+                <span class="profile-info-icon">📱</span>
+                <span class="profile-info-label">Phone</span>
+                <span id="profileInfoPhone">—</span>
+            </div>
+            <div class="profile-info-row">
+                <span class="profile-info-icon">🔑</span>
+                <span class="profile-info-label">Role</span>
+                <span id="profileInfoRole">—</span>
+            </div>
+
+            <div class="profile-orders-wrap">
+                <div class="profile-section-title" style="margin-top:10px;">My Orders</div>
+                <div id="profileOrdersList"></div>
+            </div>
+        </div>
+        <div class="profile-footer">
+            <button class="profile-logout-btn" onclick="logout(); closeProfile();">🚪 Logout</button>
+            <button class="profile-close-btn-footer" onclick="closeProfile()">Close</button>
+        </div>
+    </div>
+</div>
+
+
+<div class="admin-overlay" id="adminPanel">
+    <div class="admin-topbar">
+        <div class="admin-topbar-left">
+            <div class="admin-topbar-logo">🍽️ ZESTORA</div>
+            <div class="admin-badge">Admin Panel</div>
+        </div>
+        <div class="admin-topbar-right">
+            <span id="adminUserLabel">admin@zestora.in</span>
+            <button class="admin-exit-btn" onclick="closeAdmin()">← Exit to Site</button>
+        </div>
+    </div>
+    <div class="admin-body">
+        <nav class="admin-sidebar">
+            <div class="admin-nav-item active" onclick="switchAdmin('dashboard')" id="nav-dashboard">
+                <span>📊</span> Dashboard
+            </div>
+            <div class="admin-nav-item" onclick="switchAdmin('orders')" id="nav-orders">
+                <span>📦</span> Orders
+            </div>
+            <div class="admin-nav-item" onclick="switchAdmin('menu')" id="nav-menu">
+                <span>🍕</span> Manage Menu
+            </div>
+            <div class="admin-nav-item" onclick="switchAdmin('users')" id="nav-users">
+                <span>👥</span> Users
+            </div>
+        </nav>
+
+        <main class="admin-main">
+
+            <div class="admin-section active" id="admin-dashboard">
+                <div class="admin-page-title">Dashboard</div>
+                <div class="admin-page-sub">Overview of your restaurant's performance</div>
+                <div class="admin-stats">
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Total Orders</div>
+                        <div class="admin-stat-value" id="dashTotalOrders">0</div>
+                        <div class="admin-stat-note">All time</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Revenue</div>
+                        <div class="admin-stat-value" id="dashRevenue">₹0</div>
+                        <div class="admin-stat-note">All time</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Menu Items</div>
+                        <div class="admin-stat-value" id="dashMenuCount">0</div>
+                        <div class="admin-stat-note">Active</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Users</div>
+                        <div class="admin-stat-value" id="dashUsers">0</div>
+                        <div class="admin-stat-note">Registered</div>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <div class="admin-table-head">
+                        <h3>Recent Orders</h3>
+                        <span id="recentOrderCount">0 orders</span>
+                    </div>
+                    <div id="dashOrdersTable" style="padding:20px;color:rgba(255,255,255,0.3);font-size:14px;">No orders yet.</div>
+                </div>
+            </div>
+
+        
+            <div class="admin-section" id="admin-orders">
+                <div class="admin-page-title">All Orders</div>
+                <div class="admin-page-sub">Manage and track every order placed on ZESTORA</div>
+                <div class="admin-table-wrap">
+                    <div class="admin-table-head">
+                        <h3>Order History</h3>
+                        <span id="allOrderCount">0 orders</span>
+                    </div>
+                    <div id="allOrdersTable" style="padding:20px;color:rgba(255,255,255,0.3);font-size:14px;">No orders yet.</div>
+                </div>
+            </div>
+
+        
+            <div class="admin-section" id="admin-menu">
+                <div class="admin-page-title">Manage Menu</div>
+                <div class="admin-page-sub">Add, view, or remove items from your menu</div>
+
+                <div class="admin-card-preview" style="margin-bottom:28px;">
+                    <h3>➕ Add New Item</h3>
+                    <div class="admin-form-grid">
+                        <div class="admin-form-group">
+                            <label>Item Name</label>
+                            <input type="text" id="newItemName" placeholder="e.g. Veg Biryani">
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Price (₹)</label>
+                            <input type="number" id="newItemPrice" placeholder="e.g. 280">
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Category</label>
+                            <select id="newItemCategory">
+                                <option value="menu">Food / Dish</option>
+                                <option value="drinks">Drink / Beverage</option>
+                            </select>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Badge (emoji + label)</label>
+                            <input type="text" id="newItemBadge" placeholder="e.g. 🔥 Popular">
+                        </div>
+                        <div class="admin-form-group full">
+                            <label>Image URL</label>
+                            <input type="text" id="newItemImage" placeholder="https://images.unsplash.com/...">
+                        </div>
+                        <div class="admin-form-group full">
+                            <label>Ingredients (comma separated)</label>
+                            <textarea id="newItemIngredients" placeholder="Rice, spices, paneer, onion, ghee"></textarea>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button class="admin-btn admin-btn-primary" onclick="addMenuItem()">Add to Menu</button>
+                            <button class="admin-btn admin-btn-ghost" onclick="clearAdminForm()">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card-preview">
+                    <h3>🍕 Food Items <span style="color:rgba(255,255,255,0.3);font-size:13px;" id="adminFoodCount"></span></h3>
+                    <div class="admin-item-list" id="adminMenuList"></div>
+                </div>
+                <div class="admin-card-preview" style="margin-top:20px;">
+                    <h3>🥤 Drink Items <span style="color:rgba(255,255,255,0.3);font-size:13px;" id="adminDrinkCount"></span></h3>
+                    <div class="admin-item-list" id="adminDrinkList"></div>
+                </div>
+            </div>
+
+          
+            <div class="admin-section" id="admin-users">
+                <div class="admin-page-title">Registered Users</div>
+                <div class="admin-page-sub">All users who have signed up on ZESTORA</div>
+                <div class="admin-users-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="js.js"></script>
+</body>
+</html>
